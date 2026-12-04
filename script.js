@@ -70,7 +70,17 @@ if(menuToggle&&nav){
   const setMenu=(open)=>{menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');nav.classList.toggle('open',open);document.body.classList.toggle('menu-open',open);};
   menuToggle.addEventListener('click',()=>setMenu(menuToggle.getAttribute('aria-expanded')!=='true'));
   nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-  document.addEventListener('keydown',(e)=>{if(e.key==='Escape')setMenu(false)});
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+  const compactHeader = window.matchMedia('(max-width: 1250px)');
+  compactHeader.addEventListener('change', () => setMenu(false));
+  document.addEventListener('focusin', event => {
+    if (!nav.contains(event.target) && event.target !== menuToggle) setMenu(false);
+  });
 }
 document.querySelectorAll('.year').forEach(el=>{el.textContent=new Date().getFullYear()});
 for(const img of document.querySelectorAll('img[data-fallback]')){
@@ -137,7 +147,7 @@ if(xLoadButton){
     if(!url)return '';
     try{const u=new URL(url,document.baseURI);return ['http:','https:'].includes(u.protocol) ? u.href : '';}catch(e){return '';}
   };
-  if(home){
+  if(home && Array.isArray(window.IAP_NEWS)){
     home.replaceChildren();
     articles.slice(0,4).forEach(item=>{
       const a=document.createElement('a'); a.href='news.html#'+encodeURIComponent(item.id);
@@ -149,7 +159,7 @@ if(xLoadButton){
     });
     if(!articles.length){const p=document.createElement('p');p.textContent='お知らせは準備中です。';home.append(p)}
   }
-  if(archive){
+  if(archive && Array.isArray(window.IAP_NEWS)){
     archive.replaceChildren();
     articles.forEach(item=>{
       const article=document.createElement('article');article.className='news-article';article.id=item.id;
@@ -165,6 +175,6 @@ if(xLoadButton){
       archive.append(article);
     });
     if(!articles.length){const p=document.createElement('p');p.textContent='お知らせは準備中です。';archive.append(p)}
-    if(location.hash){const id=decodeURIComponent(location.hash.slice(1));const target=articles.find(x=>x.id===id)?document.getElementById(id):null;if(target)requestAnimationFrame(()=>target.scrollIntoView())}
+    if(location.hash){let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return;}const target=articles.find(x=>x.id===id)?document.getElementById(id):null;if(target)requestAnimationFrame(()=>target.scrollIntoView())}
   }
 })();
