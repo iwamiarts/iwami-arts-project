@@ -1,4 +1,63 @@
 'use strict';
+
+/* Site-wide language navigation. Translation is opened only by visitor choice.
+   Google Translate's public website feature is used, not its legacy widget. */
+(function setupLanguageNavigation(){
+  const header=document.querySelector('.site-header');
+  if(!header||document.querySelector('.iap-language-bar'))return;
+  const here=new URL(window.location.href);
+  const original=new URL('https://iwamiarts.jp'+here.pathname);
+  // Keep public section links; do not send arbitrary query parameters to a third party.
+  original.hash=here.hash;
+  const selected=here.hostname==='iwamiarts.jp'||here.hostname==='www.iwamiarts.jp'?'ja':(here.searchParams.get('_x_tr_tl')||'ja');
+  const languages=[
+    ['ja','日本語','ja'],['en','English','en'],['ko','한국어','ko'],['zh-CN','简体中文','zh-Hans']
+  ];
+  const bar=document.createElement('div');
+  bar.className='iap-language-bar notranslate';
+  bar.setAttribute('translate','no');
+  const inner=document.createElement('nav');
+  inner.className='iap-language-inner';
+  inner.setAttribute('aria-label','Language / 言語 / 언어 / 语言');
+  const label=document.createElement('span');
+  label.className='iap-language-label';label.textContent='LANGUAGE';
+  inner.append(label);
+  function destination(code){
+    if(code==='ja')return original.href;
+    const target=new URL('https://translate.google.com/translate');
+    target.searchParams.set('sl','ja');
+    target.searchParams.set('tl',code);
+    target.searchParams.set('hl',code);
+    target.searchParams.set('u',original.href);
+    return target.href;
+  }
+  languages.forEach(([code,name,lang])=>{
+    const link=document.createElement('a');
+    link.className='iap-language-link';
+    link.lang=lang;link.hreflang=lang;link.textContent=name;
+    link.href=destination(code);
+    if(code===selected)link.setAttribute('aria-current','true');
+    // Update the destination when a visitor has navigated to a new section.
+    link.addEventListener('click',()=>{original.hash=window.location.hash;link.href=destination(code)});
+    inner.append(link);
+  });
+  const note=document.createElement('span');
+  note.className='iap-language-note';note.textContent='自動翻訳 / Machine translation';
+  inner.append(note);bar.append(inner);
+  const style=document.createElement('style');
+  style.textContent=`
+    .iap-language-bar{background:#f4f0e8;border-bottom:1px solid #e2ded5;color:#294446}
+    .iap-language-inner{max-width:1600px;margin:auto;padding:7px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}
+    .iap-language-label{font-size:10px;font-weight:700;letter-spacing:.1em;margin-right:5px}
+    .iap-language-link{font-size:13px;font-weight:600;line-height:1.4;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 12px;border:1px solid #b9c5bb;border-radius:3px;background:#fcfaf5;white-space:nowrap}
+    .iap-language-link[aria-current="true"],.iap-language-link:hover{color:#fff;background:#294446;border-color:#294446}
+    .iap-language-note{font-size:10px;color:#4c605c;margin-left:5px}
+    @media(max-width:590px){.iap-language-inner{padding:7px 12px;justify-content:center;gap:5px}.iap-language-label{display:none}.iap-language-link{font-size:12px;min-height:44px;padding:6px 10px;flex:1 1 auto}.iap-language-note{flex-basis:100%;text-align:center;margin:0}}
+  `;
+  document.head.append(style);
+  header.insertAdjacentElement('afterend',bar);
+})();
+
 const menuToggle=document.querySelector('.menu-toggle');
 const nav=document.querySelector('.site-nav');
 if(menuToggle&&nav){
