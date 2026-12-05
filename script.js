@@ -178,3 +178,16 @@ if(xLoadButton){
     if(location.hash){let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return;}const target=articles.find(x=>x.id===id)?document.getElementById(id):null;if(target)requestAnimationFrame(()=>target.scrollIntoView())}
   }
 })();
+
+/* Animate once on arrival. Without observer support the static layout is complete. */
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('iap-enter');
+        observer.unobserve(entry.target);
+      }
+    }
+  });
+  document.querySelectorAll('.intro-copy, .intro-media, .featured-content, .featured-photo, .recognition .container > *, .section-top, .international-photo, .iap-routes').forEach(element => observer.observe(element));
+}
