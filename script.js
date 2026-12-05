@@ -101,6 +101,11 @@ filterButtons.forEach(button=>button.addEventListener('click',()=>{
 const dialog=document.querySelector('.lightbox');
 if(dialog){
  const largeImage=dialog.querySelector('figure img');const caption=dialog.querySelector('figcaption');let currentIndex=0;
+ largeImage.addEventListener('load', () => {
+   if (dialog.open && largeImage.animate && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+     largeImage.animate([{ opacity:.65 }, { opacity:1 }], { duration:200, easing:'ease-out' });
+   }
+ });
  const visibleItems=()=>galleryItems.filter(x=>!x.hidden);
  const show=(index)=>{const visible=visibleItems();if(!visible.length)return;currentIndex=(index+visible.length)%visible.length;const item=visible[currentIndex];const img=item.querySelector('img');largeImage.src=img.currentSrc||img.src;largeImage.alt=img.alt;caption.textContent=item.dataset.caption||img.alt;};
  galleryItems.forEach(item=>item.addEventListener('click',()=>{show(visibleItems().indexOf(item));if(typeof dialog.showModal==='function')dialog.showModal();}));
@@ -189,5 +194,5 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-p
       }
     }
   });
-  document.querySelectorAll('.intro-copy, .intro-media, .featured-content, .featured-photo, .recognition .container > *, .section-top, .international-photo, .iap-routes').forEach(element => observer.observe(element));
+  document.querySelectorAll('.intro-copy, .intro-media, .featured-content, .featured-photo, .recognition .container > *, .section-top, .international-photo, .iap-routes, .timeline-item, .iap-project-card, .archive-item, .award-gallery-grid figure, .award-article h2').forEach(element => observer.observe(element));
 }
