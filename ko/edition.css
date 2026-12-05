@@ -1,0 +1,18 @@
+.ko-edition{margin:0;background:#f8f4eb;color:#173c3d;font:1rem/1.85 system-ui,sans-serif;overflow-wrap:anywhere;word-break:keep-all}
+.ko-edition .ko-wrap{width:min(calc(100% - 2rem),70rem);margin-inline:auto}
+.ko-edition header{padding-block:1rem;border-bottom:1px solid #c4cec4}
+.ko-edition header .ko-wrap,.ko-edition .ko-lang{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.ko-edition header img{display:block;height:auto}.ko-edition nav{display:flex;flex-wrap:wrap;gap:.15rem 1rem}
+.ko-edition nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+.ko-edition .ko-title,.ko-edition footer{background:#173c3d;color:#faf5e8;padding-block:clamp(2rem,5vw,5rem)}
+.ko-edition h1{color:inherit;font-size:clamp(2rem,5vw,4.2rem);line-height:1.22;letter-spacing:-.04em;margin:0}
+.ko-edition h2{margin:2.5rem 0 .8rem;line-height:1.4;font-size:clamp(1.3rem,3vw,2rem)}
+.ko-edition .ko-copy{padding-block:1.5rem 4rem}.ko-edition .ko-copy p{max-width:52rem;margin:1rem 0}
+.ko-edition .ko-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.5rem}
+.ko-edition figure{margin:0}.ko-edition figure img{width:100%;height:auto;display:block}.ko-edition figcaption{font-size:.9rem}
+.ko-edition a:focus-visible{outline:3px solid #bf692e;outline-offset:3px}.ko-edition footer a{color:inherit}
+.ko-edition .ko-hero{background:#173c3d;text-align:center}.ko-edition .ko-hero img{width:100%;max-height:28rem;object-fit:cover;object-position:50% 40%}
+.ko-edition .ko-purpose{border-bottom:1px solid #aabbb0;padding-block:.5rem 1.2rem}
+.ko-edition #consult form{display:grid;gap:.9rem;max-width:42rem}.ko-edition #consult label{display:grid;gap:.3rem}
+.ko-edition #consult :is(input,textarea,select){padding:.65rem;font:inherit;color:inherit;background:#fffdf8;border:1px solid #778a79;max-width:100%;width:100%;box-sizing:border-box}
+.ko-edition #consult button{background:#173c3d;color:white;font:inherit;padding:.75rem 1rem;justify-self:start}.ko-edition #consult>label{margin-top:1rem}

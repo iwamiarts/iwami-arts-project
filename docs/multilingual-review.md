@@ -42,35 +42,49 @@
 
 | 日本語原本 | 英語 | 韓国語 | 中国語 | ネイティブレビュー |
 |---|---|---|---|---|
-| about.html | 未 | 未 | 未 | 未実施 |
-| character.html | 未 | 未 | 未 | 未実施 |
-| index.html | 未 | 未 | 未 | 未実施 |
-| news.html | 未 | 未 | 未 | 未実施 |
-| profile-nagatsuma.html | 未 | 未 | 未 | 未実施 |
-| profile-ohata.html | 未 | 未 | 未 | 未実施 |
-| profile-takeuchi.html | 未 | 未 | 未 | 未実施 |
-| project-2020-kyouensha.html | 未 | 未 | 未 | 未実施 |
-| project-2021-digital.html | 未 | 未 | 未 | 未実施 |
-| project-2022-contemporary-art.html | 未 | 未 | 未 | 未実施 |
-| project-2023-schools.html | 未 | 未 | 未 | 未実施 |
-| project-2024-ai-to-chikyu.html | 未 | 未 | 未 | 未実施 |
-| project-2024-musical-class.html | 未 | 未 | 未 | 未実施 |
-| project-2024-yunotsu.html | 未 | 未 | 未 | 未実施 |
-| project-2025-theater-class.html | 未 | 未 | 未 | 未実施 |
-| project-2026-wakakusa.html | 未 | 未 | 未 | 未実施 |
+| about.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| character.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| index.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| news.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| profile-nagatsuma.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| profile-ohata.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| profile-takeuchi.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2020-kyouensha.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2021-digital.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2022-contemporary-art.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2023-schools.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2024-ai-to-chikyu.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2024-musical-class.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2024-yunotsu.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2025-theater-class.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2026-wakakusa.html | 草稿 | 草稿 | 草稿 | 未実施 |
 | project-international-exchange.html | 草稿 | 草稿 | 草稿 | 未実施 |
-| project-magemage-revolution.html | 未 | 未 | 未 | 未実施 |
-| project-workshops.html | 未 | 未 | 未 | 未実施 |
-| team.html | 未 | 未 | 未 | 未実施 |
-| works.html | 未 | 未 | 未 | 未実施 |
-| profile-yamane.html | 未 | 未 | 未 | 未実施 |
-| profile-sasada-haruto.html | 未 | 未 | 未 | 未実施 |
-| project-2026-stage-design.html | 未 | 未 | 未 | 未実施 |
-| project-2024-special-workshop.html | 未 | 未 | 未 | 未実施 |
-| project-2017-iwami-visit.html | 未 | 未 | 未 | 未実施 |
-| media-2026-sanin-chuo-takeuchi.html | 未 | 未 | 未 | 未実施 |
-| business.html | 未 | 未 | 未 | 未実施 |
-| award-2026.html | 未 | 未 | 未 | 未実施 |
+| project-magemage-revolution.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-workshops.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| team.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| works.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| profile-yamane.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| profile-sasada-haruto.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2026-stage-design.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2024-special-workshop.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| project-2017-iwami-visit.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| media-2026-sanin-chuo-takeuchi.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| business.html | 草稿 | 草稿 | 草稿 | 未実施 |
+| award-2026.html | 草稿 | 草稿 | 草稿 | 未実施 |
 
 ## 更新の運用
 日本語の変更時は各言語の対応箇所を変更し、翻訳・レビュー状態を更新する。新しい日程・人物名は原本と照合する。言語別のページで原文と矛盾する情報を出さない。
+
+## 2026年12月5日の引き継ぎ
+
+公開用の日本語29ページに対応する3言語87ページを作成。管理用 news-editor.html は対象外。日本語版のニュース6件・受賞スピーチ・メンバー5名の経歴・活動記録を照合した。英語・韓国語の重複するカード文言は本文に統合し、一部の外部掲載写真・ポスターは原本へのリンクで案内している。草稿段階のため、文章単位の最終照合と公開承認は未実施。
+
+| 担当 | 重点確認 |
+|---|---|
+| 英語 | 人名の本人希望ローマ字、山陰中央新報社の賞名、劇団・作品の公称、受賞スピーチの一人称・引用の語調 |
+| 韓国語 | 人名・地名のハングル表記、共同制作と共同創作の区別、音楽劇の呼称、スピーチ代読者と受賞者の区別 |
+| 簡体字中国語 | 上海话剧艺术中心等の機関名、出演者の公称漢字、石見神楽、講談の「二ツ目」、石見の方言 |
+| 代表 | 法人設立予定年度、学校数の集計対象と年度、日韓企画の予定と決定の区別、受賞名義・代読者・引用文 |
+| 全言語 | 写真と説明、フォーム下書き、本文・ニュースの日付と数値、各担当者名と確認日、承認対象コミット |
+
+日本語の記事を更新するときは、同名の3言語HTMLと、該当するお知らせ・トップの抜粋を合わせて更新する。各言語のニュースはHTML内に保持している。リポジトリ直下で `python3 tools/check_language_pages.py` を実行し、相互リンク・メタデータを検査する。ネイティブ確認と代表承認がそろった版で noindex と草稿表示を外し、各言語の sitemap.xml を検索エンジンへ案内する。
