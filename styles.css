@@ -614,3 +614,10 @@ main .iap-card-copy,main .news-list strong,main .details dd{min-width:0;overflow
   .site-header .site-nav { display:flex; visibility:hidden; opacity:0; transform:translateY(-.5rem); pointer-events:none; transition:opacity .2s, transform .2s, visibility 0s .2s; }
   .site-header .site-nav.open { visibility:visible; opacity:1; transform:none; pointer-events:auto; transition-delay:0s; }
 }
+
+/* Select a complete tagline when the translation service changes the page language. */
+#hero-title > :where([lang]:not([lang="ja"])) { display:none; }
+html:is(:lang(en), :lang(ko), :lang(zh)) #hero-title > [lang="ja"] { display:none; }
+html:lang(en) #hero-title > [lang="en"],
+html:lang(ko) #hero-title > [lang="ko"],
+html:lang(zh) #hero-title > [lang="zh-CN"] { display:inline; }
