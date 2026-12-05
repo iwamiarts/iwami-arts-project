@@ -4,7 +4,9 @@
    Google Translate's public website feature is used, not its legacy widget. */
 (function setupLanguageNavigation(){
   const header=document.querySelector('.site-header');
-  if(!header||document.querySelector('.iap-language-bar'))return;
+  if(!header)return;
+  const initialBar=header.nextElementSibling?.matches('[data-language-fallback]') ? header.nextElementSibling : null;
+  if(!initialBar && document.querySelector('.iap-language-bar'))return;
   const here=new URL(window.location.href);
   const original=new URL('https://iwamiarts.jp'+here.pathname);
   // Keep public section links; do not send arbitrary query parameters to a third party.
@@ -55,7 +57,8 @@
     @media(max-width:590px){.iap-language-inner{padding:7px 12px;justify-content:center;gap:5px}.iap-language-label{display:none}.iap-language-link{font-size:12px;min-height:44px;padding:6px 10px;flex:1 1 auto}.iap-language-note{flex-basis:100%;text-align:center;margin:0}}
   `;
   document.head.append(style);
-  header.insertAdjacentElement('afterend',bar);
+  if(initialBar) initialBar.replaceWith(bar);
+  else header.insertAdjacentElement('afterend',bar);
 })();
 
 const menuToggle=document.querySelector('.menu-toggle');

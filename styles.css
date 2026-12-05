@@ -616,11 +616,11 @@ main .iap-card-copy,main .news-list strong,main .details dd{min-width:0;overflow
 }
 
 /* Select a complete tagline when the translation service changes the page language. */
-#hero-title > :where([lang]:not([lang="ja"])) { display:none; }
-html:is(:lang(en), :lang(ko), :lang(zh)) #hero-title > [lang="ja"] { display:none; }
-html:lang(en) #hero-title > [lang="en"],
-html:lang(ko) #hero-title > [lang="ko"],
-html:lang(zh) #hero-title > [lang="zh-CN"] { display:inline; }
+:is(#hero-title, .iap-map-legend) > :where([lang]:not([lang="ja"])) { display:none; }
+html:is(:lang(en), :lang(ko), :lang(zh)) :is(#hero-title, .iap-map-legend) > [lang="ja"] { display:none; }
+html:lang(en) :is(#hero-title, .iap-map-legend) > [lang="en"],
+html:lang(ko) :is(#hero-title, .iap-map-legend) > [lang="ko"],
+html:lang(zh) :is(#hero-title, .iap-map-legend) > [lang="zh-CN"] { display:inline; }
 
 .iap-exchange-map { max-width:30rem; margin:1.5rem 0; padding-block:.8rem; border-block:1px solid #d8c5a044; }
 .iap-exchange-map figcaption { font-size:.875rem; line-height:1.7; }
@@ -645,3 +645,12 @@ html:lang(zh) #hero-title > [lang="zh-CN"] { display:inline; }
   .page-home .hero-image { animation-duration:3s; }
   .iap-enter { animation-duration:.4s; }
 }
+
+/* Reserve the language navigation space before first paint. */
+.iap-language-bar{background:#f4f0e8;border-bottom:1px solid #e2ded5;color:#294446}
+    .iap-language-inner{max-width:1600px;margin:auto;padding:7px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}
+    .iap-language-label{font-size:10px;font-weight:700;letter-spacing:.1em;margin-right:5px}
+    .iap-language-link{font-size:13px;font-weight:600;line-height:1.4;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 12px;border:1px solid #b9c5bb;border-radius:3px;background:#fcfaf5;white-space:nowrap}
+    .iap-language-link[aria-current="true"],.iap-language-link:hover{color:#fff;background:#294446;border-color:#294446}
+    .iap-language-note{font-size:10px;color:#4c605c;margin-left:5px}
+    @media(max-width:590px){.iap-language-inner{padding:7px 12px;justify-content:center;gap:5px}.iap-language-label{display:none}.iap-language-link{font-size:12px;min-height:44px;padding:6px 10px;flex:1 1 auto}.iap-language-note{flex-basis:100%;text-align:center;margin:0}}
