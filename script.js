@@ -158,7 +158,7 @@ if(xLoadButton){
   if(home && Array.isArray(window.IAP_NEWS)){
     home.replaceChildren();
     articles.slice(0,4).forEach(item=>{
-      const a=document.createElement('a'); a.href='news.html#'+encodeURIComponent(item.id);
+      const a=document.createElement('a'); a.href=safeLink(item.homeLink) || 'news.html#'+encodeURIComponent(item.id);
       const date=document.createElement('time');date.dateTime=item.date;date.textContent=displayDate(item.date);
       const cat=document.createElement('span');cat.className='news-category';cat.textContent=text(item.category||'お知らせ');
       const title=document.createElement('strong');title.textContent=text(item.title);

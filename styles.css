@@ -192,29 +192,49 @@
 /* 2026-11 | local media project / updated member portrait */
 .team-preview-photo img[src$="profile-nagatsuma-2026.webp"]{object-position:center 22%}
 .profile-portrait img[src$="profile-nagatsuma-2026.webp"]{object-fit:cover;object-position:center 18%;width:100%}
-.initiative-card--magemage img{object-fit:cover;object-position:center 26%;background:#f4eddb}
+/* Keep the complete episode artwork and its lettering visible. */
+.initiative-card--magemage{grid-column:1/-1;min-height:0;display:grid;align-items:center;grid-template-columns:1fr 1fr}
+.initiative-card--magemage>img{position:static;height:auto;object-fit:contain}
+.initiative-card--magemage:hover>img{transform:none}
+main .initiative-card--magemage .initiative-overlay{position:relative;background:none;padding:clamp(22px,3vw,48px)}
+.initiative-card--magemage h3{font-size:clamp(18px,2vw,28px)}
+.initiative-card--magemage .initiative-overlay>span small{font-size:13px}
+.initiative-card--magemage:hover h3{text-decoration:underline;text-underline-offset:.22em}
+@media(max-width:700px){.initiative-card--magemage{grid-template-columns:1fr}}
 .local-program-feature{background:#fffaf0;color:#23484a;border-top:1px solid #e4ded0;border-bottom:1px solid #e4ded0}
 .local-program-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(30px,5vw,80px)}
 .local-program-copy .eyebrow-tag{display:inline-block;margin:18px 0 10px}
 .local-program-copy h2{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(30px,3.1vw,47px);line-height:1.45;margin:5px 0 19px}
 .local-program-copy h2 em{font-style:normal;color:#c56558}
 .local-program-name{font-weight:900!important;font-size:clamp(29px,3vw,47px)!important;letter-spacing:.035em;line-height:1.23!important;color:#193c3f!important;margin:18px 0!important}
-.local-program-copy>p:not(.kicker):not(.local-program-name){font-size:14px;line-height:2.1;color:#526b65}
-.local-program-copy .local-program-note{color:#99705d!important;font-size:12px!important}
+.local-program-copy>p:not([class]){font-size:14px;line-height:2.1;color:#526b65}
 .local-program-art{margin:0}
 .local-program-art img{width:100%;height:auto;display:block;border-radius:5px;box-shadow:0 22px 60px #193a3924}
 .local-program-art figcaption{font-size:11px;color:#7c7c77;margin:12px 0 0;line-height:1.7}
 .iap-card-image--poster img{object-position:center top}
+.iap-card-image--episode>img{object-fit:contain}
+main .iap-project-card:hover .iap-card-image--episode>img{transform:none}
 .archive-photo--concept img{object-fit:contain!important;background:#e6e4db}
 .magemage-hero{background:linear-gradient(120deg,#142f30 0%,#184848 55%,#3e6860 100%);color:#fff}
-.magemage-hero h1{font-size:clamp(42px,5.8vw,77px);line-height:1.35;letter-spacing:.01em}
-.magemage-hero .iap-project-title-row h1{color:#fff}
-.magemage-hero .iap-project-year{color:#f5c8a7}
-.magemage-hero .iap-project-back a{color:#f2eee4;border-bottom-color:#b5d0ca}
-.magemage-hero .iap-project-lead{color:#f9f1d8}
-.magemage-poster{margin:0 auto 65px;max-width:1120px}
-.magemage-poster a{display:block}
-.magemage-poster img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 24px 70px #1434322c}
+.magemage-hero h1{margin:14px 0 22px;font:700 clamp(35px,4vw,56px)/1.3 'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;letter-spacing:.01em;color:#fff}
+.local-program-art a{display:block}
+.local-program-grid .magemage-episode{font-weight:800;font-size:clamp(16px,1.45vw,21px);line-height:1.55;color:#963d34;margin:24px 0 6px}
+.magemage-hero .magemage-episode{color:#ffd5a4}
+.local-program-grid .magemage-date{font-size:clamp(21px,2.05vw,30px);line-height:1.5;font-weight:800;margin:0 0 12px}
+.magemage-schedule{margin:0;font-size:clamp(14px,1.2vw,17px);line-height:1.5}
+.magemage-schedule>div{display:flex;gap:.25em 1em;flex-wrap:wrap;align-items:baseline;padding:.55em 0;border-top:1px solid #214a473d}
+.magemage-hero .magemage-schedule>div{border-color:#fffb}
+.magemage-schedule dt{min-width:7.6em;font-weight:700}
+.magemage-schedule dd{margin:0;white-space:nowrap}
+.magemage-schedule time{font-size:1.35em;font-weight:800;font-variant-numeric:tabular-nums;margin-right:.35em}
+.magemage-links{display:flex;flex-wrap:wrap;gap:0 24px}
+.local-program-grid .arrow-link{margin-top:6px;padding-block:12px}
+.magemage-hero .arrow-link:hover{color:#ffd5a4}
+.magemage-archive-link{text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:900px){
+  .magemage-hero .local-program-art{grid-row:1}
+  .magemage-hero h1{font-size:clamp(29px,9vw,48px)}
+}
 .magemage-intro{max-width:960px;font-size:16px;line-height:2.15;color:#4e6561;margin:25px 0 40px}
 .magemage-corners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0 0 50px}
 .magemage-corners article{background:#fbf7ed;border:1px solid #e4ddc9;padding:clamp(22px,3vw,35px);border-top:5px solid #d4a03a}
@@ -224,12 +244,8 @@
 .magemage-corners h3{font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(21px,2.1vw,27px);color:#204748;margin:17px 0 10px;line-height:1.6}
 .magemage-corners h3 small{font-size:14px}
 .magemage-corners p{font-size:13px;line-height:2;color:#536863}
-.magemage-status{background:#173b3d;padding:30px 35px;color:#fff;margin-bottom:35px}
-.magemage-status strong{font-size:17px;color:#f0c1a5}
-.magemage-status p{font-size:14px;line-height:1.8;color:#edf1e9}
-.magemage-status a{color:#fff}
 @media(max-width:900px){.local-program-grid{grid-template-columns:1fr;gap:30px}.local-program-art{max-width:780px}.magemage-corners{grid-template-columns:1fr}}
-@media(max-width:590px){.local-program-feature{padding-block:70px}.local-program-name{font-size:33px!important}.magemage-hero h1{font-size:42px}.magemage-poster{margin-bottom:38px}.magemage-status{padding:25px 22px}}
+@media(max-width:590px){.local-program-feature{padding-block:70px}.local-program-name{font-size:clamp(28px,8.4vw,33px)!important}.magemage-hero{padding-block:30px 42px}}
 
 
 /* Official character: Tatsunoko-kun — all original PNG files remain byte-for-byte unchanged. */
